@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Fetch sneak peek</title>
+<meta name="description" content="One friendly place for all your AIs. Golden Fetch carries your request to ChatGPT, Claude and friends, then brings the answer back to one calm chat.">
+<link rel="icon" href="brand/golden-fetch-mark.svg" type="image/svg+xml">
+<!-- So a link sent in a message shows a picture and a title. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Golden Fetch: one friendly place for all your AIs">
+<meta property="og:description" content="A sneak peek at a little helper that carries things between ChatGPT, Claude and friends.">
+<meta property="og:url" content="https://goldenfetch.app/">
+<meta property="og:image" content="https://goldenfetch.app/mockups/web-2-finished-fetch.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout idea: words on the left with the phone beside them, then one wide
+   picture of the computer version, then three short steps. One look, by choice:
+   the page lives in the logo's own colours, so it does not switch to a dark theme. */
+:root {
+  color-scheme: light;
+  --cream: #fff8e8;      /* the logo's warm off-white: the page */
+  --sand: #faeed0;       /* one step deeper: quiet panels */
+  --butter: #ffd376;     /* the dog's face */
+  --marigold: #f7b500;   /* the golden ear: small highlights only */
+  --navy: #1b2440;       /* the navy ear: all the words */
+  --soft: #5f6480;       /* navy, turned down, for second-line text */
+  --lavender: #e7defa;   /* the app's quiet accent */
+  --display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--cream); }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ol { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+}
+.top img { width: 208px; }
+.pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--lavender);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 24px 40px;
+  padding: 40px 0 8px;
+}
+.hero-words { display: flex; flex-direction: column; gap: 20px; }
+h1 {
+  font-family: var(--display);
+  font-size: clamp(38px, 6.2vw, 62px);
+  font-weight: 600;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h1 span {
+  background: linear-gradient(transparent 62%, var(--butter) 62%);
+}
+.lede { max-width: 30em; font-size: 20px; color: var(--soft); }
+.lede strong { color: var(--navy); font-weight: 800; }
+.hero-phone { justify-self: center; width: min(340px, 100%); }
+
+.wide {
+  margin-top: 28px;
+  padding: 14px;
+  border-radius: 28px;
+  background: var(--sand);
+}
+.wide img { border-radius: 16px; }
+.caption {
+  padding: 12px 8px 2px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 0;
+  margin-top: 56px;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li { display: flex; flex-direction: column; gap: 6px; counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--butter);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.steps h3 { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.steps p { color: var(--soft); }
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 64px;
+}
+.pair-words { display: flex; flex-direction: column; gap: 12px; }
+h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.pair-words p { max-width: 26em; color: var(--soft); }
+.pair .wide { margin-top: 0; }
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 72px;
+  padding: 28px 0 44px;
+  border-top: 2px solid var(--sand);
+  color: var(--soft);
+  font-size: 15px;
+}
+footer img { width: 54px; flex: none; }
+footer p + p { margin-top: 4px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .top img { width: 168px; }
+  .hero, .pair { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 28px; }
+  .hero-phone { width: min(300px, 86%); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 44px; }
+  .pair { margin-top: 48px; }
+  /* A computer-sized picture is unreadable on a phone, so small screens get the phone-sized one. */
+  .wide { padding: 0; border-radius: 0; background: none; }
+  .wide img { width: min(300px, 86%); margin: 0 auto; border-radius: 0; }
+  .caption { padding-top: 4px; text-align: center; }
+  footer { margin-top: 52px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="brand/title-horizontal.svg" alt="Golden Fetch">
+    <span class="pill">Sneak peek</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-words">
+        <h1>One friendly place for <span>all your AIs</span>.</h1>
+        <p class="lede">Golden Fetch carries your request to <strong>ChatGPT, Claude and friends</strong>, then brings the answer back to one calm chat. No more copying and pasting between apps.</p>
+      </div>
+      <img class="hero-phone" src="mockups/phone-1-first-screen.png" width="1040" height="1920" alt="Golden Fetch on a phone. The dog logo sits above the question: What shall I fetch?">
+    </section>
+
+    <figure class="wide" style="margin-left:0;margin-right:0">
+      <picture>
+        <source media="(max-width: 760px)" srcset="mockups/phone-2-finished-fetch.png">
+        <img src="mockups/web-2-finished-fetch.png" alt="A request went to ChatGPT, the reply and two files came back, and Golden Fetch says: Got it! Dropped 2 files in Our Orbit.">
+      </picture>
+      <figcaption class="caption">Ask once, and the reply and its files come back to you.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li>
+        <h3>Ask once</h3>
+        <p>Say what you want and which AI friend to ask, in one plain sentence.</p>
+      </li>
+      <li>
+        <h3>It fetches</h3>
+        <p>Golden Fetch trots over, asks for you, and tells you who is working and roughly how long.</p>
+      </li>
+      <li>
+        <h3>It all comes back</h3>
+        <p>Replies and files land in one chat, tucked into the right project.</p>
+      </li>
+    </ol>
+
+    <section class="pair">
+      <div class="pair-words">
+        <h2>Friends with everyone.</h2>
+        <p>Golden retrievers get along with everybody. So does this one: it can introduce two AIs to each other and carry the conversation between them, while you watch.</p>
+      </div>
+      <figure class="wide" style="margin-left:0;margin-right:0">
+        <picture>
+          <source media="(max-width: 760px)" srcset="mockups/phone-3-two-friends-talking.png">
+          <img src="mockups/web-3-two-friends-talking.png" alt="Two AI friends, Claude and ChatGPT, agreeing on a tagline, with Golden Fetch carrying each message between them.">
+        </picture>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <img src="brand/golden-fetch-mark.svg" alt="">
+    <div>
+      <p>Golden Fetch is still being built. These are design mock-ups, and every chat in them is a made-up example.</p>
+      <p>A personal project. Not affiliated with OpenAI, Anthropic or Google.</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
